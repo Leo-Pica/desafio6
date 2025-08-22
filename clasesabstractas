@@ -1,0 +1,69 @@
+Personaje.java
+package personajesapp;
+
+public abstract class Personaje {
+    protected String nombre;
+    protected int nivel;
+
+    public Personaje(String nombre, int nivel) {
+        this.nombre = nombre;
+        this.nivel = nivel;
+    }
+
+    public abstract void accionEspecial();
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public int getNivel() {
+        return nivel;
+    }
+}
+
+
+Guerrero.java
+package personajesapp;
+
+public class Guerrero extends Personaje {
+    public Guerrero(String nombre, int nivel) {
+        super(nombre, nivel);
+    }
+
+    @Override
+    public void accionEspecial() {
+        System.out.println(nombre + " ataca con su espada con un poder de " + (nivel * 5) + "!");
+    }
+}
+
+Mago.java
+
+package personajesapp;
+
+public class Mago extends Personaje {
+    public Mago(String nombre, int nivel) {
+        super(nombre, nivel);
+    }
+
+    @Override
+    public void accionEspecial() {
+        System.out.println(nombre + " lanza un hechizo con un poder de " + (nivel * 10) + "!");
+    }
+}
+
+
+Main.java
+
+package personajesapp;
+
+public class Main {
+    public static void main(String[] args) {
+        // Creamos un Guerrero
+        Personaje guerrero = new Guerrero("Conan", 15);
+        guerrero.accionEspecial();
+
+        // Creamos un Mago
+        Personaje mago = new Mago("Gandalf", 20);
+        mago.accionEspecial();
+    }
+}
